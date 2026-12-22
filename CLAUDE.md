@@ -1,9 +1,12 @@
 # Instructions for Claude
 
-- Use pnpm, never npm or yarn (`packageManager` in `package.json` pins the
-  version).
-- Before pushing, run the checks CI runs: `pnpm install --frozen-lockfile`,
-  `pnpm run format:check`, `pnpm run typecheck`, `pnpm test`, `pnpm run build`.
+- Use Bun, never pnpm, npm or yarn (`packageManager` in `package.json` pins the
+  version). It installs, formats, lints, type-checks and runs the tests; Vite
+  builds.
+- If `bun` is missing, install it with `npm install -g bun@1.5.0`.
+- Before pushing, run the checks CI runs: `bun ci`,
+  `bun run format:check`, `bun run lint`, `bun run typecheck`, `bun run test`,
+  `bun run build`.
 
 ## Conventions
 
@@ -66,12 +69,13 @@ CSS custom properties for the palette. Do not add `tailwind.config.js`.
 `vite preview` serves at `/` while the built HTML points at `/rentenluecke/` and
 the page comes up blank. Leave it alone.
 
-**Vitest only picks up `src/**/*.test.ts`** (see `test.include`). A `.test.tsx`
-file will not run.
+**Tests import from `vitest`, but Bun runs them.** `bun test` provides that module
+itself, and `bun-types/vitest` in `tsconfig.app.json` provides its types. Don't
+install `vitest`: the two sets of types conflict.
 
 ## Seeing the page
 
-`pnpm run dev` serves at `http://localhost:5173/`. `pnpm run preview` serves the
+`bun run dev` serves at `http://localhost:5173/`. `bun run preview` serves the
 production build at `http://localhost:4173/rentenluecke/` — note the subpath.
 
 With a browser, drive it with Playwright at 1100px and ~390px width, light and dark (`colorScheme: 'dark'`); in a sandbox pass `executablePath: '/opt/pw-browsers/chromium'`. Listen for `pageerror`: a React crash renders as a blank page.
