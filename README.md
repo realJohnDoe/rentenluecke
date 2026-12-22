@@ -29,12 +29,13 @@ Kranken- und Pflegeversicherung. Keine Anlageberatung.
 ## Entwicklung
 
 ```bash
-pnpm install
-pnpm run dev        # Entwicklungsserver
-pnpm test           # Tests der Finanzmathematik
-pnpm run typecheck
-pnpm run format     # Prettier über den Quellcode (`format:check` in CI)
-pnpm run build      # statischer Build nach dist/
+bun install
+bun run dev         # Entwicklungsserver
+bun run test        # Tests der Finanzmathematik
+bun run lint
+bun run typecheck
+bun run format      # bun fmt über den Quellcode (`format:check` in CI)
+bun run build       # statischer Build nach dist/
 ```
 
 ## Aufbau
@@ -46,7 +47,7 @@ pnpm run build      # statischer Build nach dist/
 | `src/components/ui/` | Bausteine ohne Fachlogik: `Card`, `Button`, `IconButton`, `Collapsible` |
 | `src/hooks/` | geteilter Zustand: aufgeklappte Einträge, Media Queries, Fokus nach dem Hinzufügen |
 | `src/index.css` | Farb- und Bewegungstoken für hell und dunkel, als Tailwind-Utilities |
-| `.prettierrc.json` | verbindlicher Codestil; `pnpm run format:check` läuft in CI |
+| `.prettierrc.json` | verbindlicher Codestil; `bun run format:check` läuft in CI |
 | `src/i18n/de.ts` | sämtliche deutschen Texte |
 
 Code, Bezeichner und das JSON/YAML-Format sind englisch; nur die Oberfläche ist
@@ -54,7 +55,7 @@ deutsch.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` prüft jeden Push und Pull Request (Format,
+`.github/workflows/deploy.yml` prüft jeden Push und Pull Request (Format, Lint,
 Typecheck, Tests, Build) und veröffentlicht `main` per Push auf den Branch
 `gh-pages`. Einmalig nötig: Repository → Settings → Pages → Source auf
 **Deploy from a branch** → `gh-pages` / `(root)` stellen.
