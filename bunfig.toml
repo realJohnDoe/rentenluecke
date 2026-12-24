@@ -1,4 +1,5 @@
 [install]
 # Refuse package versions published less than 24 h ago. Matches the Dependabot
-# cooldown in .github/dependabot.yml.
-minimumReleaseAge = "24 hours"
+# cooldown in .github/dependabot.yml. In seconds, because Dependabot's Bun is
+# older than 1.5 and rejects "24 hours".
+minimumReleaseAge = 86400
