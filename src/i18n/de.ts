@@ -134,6 +134,14 @@ export const de = {
     }
   },
 
+  // Saved plan that can't be read
+  unreadablePlanTitle: 'Der gespeicherte Plan konnte nicht gelesen werden.',
+  unreadablePlanText:
+    'Änderungen werden derzeit nicht gespeichert. Angezeigt wird der Beispielplan. ' +
+    'Sichern Sie bei Bedarf die gespeicherten Daten, bevor Sie sie verwerfen.',
+  unreadablePlanDownload: 'Gespeicherte Daten herunterladen',
+  unreadablePlanDiscard: 'Verwerfen und fortfahren',
+
   // Pension list
   pensionsTitle: 'Renten',
   pensionsEmpty: 'Noch keine Rente erfasst.',

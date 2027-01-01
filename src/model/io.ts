@@ -1,4 +1,5 @@
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml'
+import { downloadText } from '../download'
 import { parsePlan } from './schema'
 import type { ParseResult } from './schema'
 import type { Plan } from './types'
@@ -16,15 +17,8 @@ export function deserialisePlan(text: string): ParseResult {
   }
 }
 
-/** Triggers a browser download of the plan. DOM access is confined to this function. */
 export function downloadPlan(plan: Plan): void {
-  const text = serialisePlan(plan)
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/yaml' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'rentenplan.yaml'
-  link.click()
-  URL.revokeObjectURL(url)
+  downloadText(serialisePlan(plan), 'application/yaml', 'rentenplan.yaml')
 }
 
 /** Reads and parses a plan file chosen via a file input. DOM access confined to this function. */
