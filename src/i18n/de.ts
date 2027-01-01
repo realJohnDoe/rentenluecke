@@ -78,8 +78,11 @@ export const de = {
 
   // Plan form
   planFormTitle: 'Rahmendaten',
+  asOf: 'Stand',
+  asOfHint: 'Von diesem Tag stammen Alter und Beträge.',
+  asOfUnknownHint: 'Stand unbekannt. Prüfen Sie Alter und Beträge und setzen Sie das Datum.',
   currentAge: 'Aktuelles Alter',
-  currentAgeHint: 'Ihr Alter heute.',
+  currentAgeHint: 'Ihr Alter am Stand-Datum.',
   retirementAge: 'Rentenbeginn (Alter)',
   retirementAgeHint: 'Alter, ab dem Renten beginnen und Vermögen entnommen wird.',
   endAge: 'Planungsende (Alter)',

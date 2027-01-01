@@ -18,8 +18,7 @@ export function deserialisePlan(text: string): ParseResult {
 }
 
 export function downloadPlan(plan: Plan): void {
-  const date = new Date().toISOString().slice(0, 10)
-  downloadText(serialisePlan(plan), 'application/yaml', `rentenplan-${date}.yaml`)
+  downloadText(serialisePlan(plan), 'application/yaml', 'rentenplan.yaml')
 }
 
 /** Reads and parses a plan file chosen via a file input. DOM access confined to this function. */

@@ -1,4 +1,5 @@
 import type { Dispatch } from 'react'
+import { DateField } from './DateField'
 import { NumberField } from './NumberField'
 import { Card } from './ui/Card'
 import type { Plan } from '../model/types'
@@ -11,7 +12,7 @@ type Props = {
 }
 
 /**
- * The scalar plan fields: ages, target income, inflation. Two columns from the
+ * The scalar plan fields: date, ages, target income, inflation. Two columns from the
  * `sm` breakpoint up — on a phone it is one, and it is long enough that the
  * results deliberately sit above it on the page.
  */
@@ -22,6 +23,12 @@ export function PlanForm({ plan, dispatch }: Props) {
   return (
     <Card title={de.planFormTitle}>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+        <DateField
+          label={de.asOf}
+          value={plan.asOf}
+          onChange={(value) => dispatch({ type: 'setAsOf', value })}
+          hint={plan.asOf ? de.asOfHint : de.asOfUnknownHint}
+        />
         <NumberField
           label={de.currentAge}
           value={plan.currentAge}
