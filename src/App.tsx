@@ -7,30 +7,30 @@ import { AssetList } from './components/AssetList'
 import { ViewOptions } from './components/ViewOptions'
 import { GapBar } from './components/GapBar'
 import { PlanIo } from './components/PlanIo'
-import { defaultPlan } from './model/defaultPlan'
+import { UnreadablePlanNotice } from './components/UnreadablePlanNotice'
 import { buildSeries, toChartRows } from './model/chartRows'
 import { project, resolveTimeline } from './model/finance'
-import { parsePlan } from './model/schema'
+import { loadPlan } from './model/storedPlan'
 import { planReducer } from './state/planReducer'
-import type { Plan, Scenario, ValueMode } from './model/types'
+import type { Scenario, ValueMode } from './model/types'
 import { de } from './i18n/de'
 
 const STORAGE_KEY = 'rentenluecke:plan:v1'
 
-/** A corrupt or outdated stored value is silently ignored in favour of `defaultPlan`. */
-function loadStoredPlan(): Plan {
+function loadStoredPlan() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw === null) return defaultPlan
-    const result = parsePlan(JSON.parse(raw))
-    return result.ok ? result.plan : defaultPlan
+    return loadPlan(localStorage.getItem(STORAGE_KEY))
   } catch {
-    return defaultPlan
+    // Storage is unavailable, so there is no saved plan to protect either.
+    return loadPlan(null)
   }
 }
 
 export function App() {
-  const [plan, dispatch] = useReducer(planReducer, undefined, loadStoredPlan)
+  const [loaded] = useState(loadStoredPlan)
+  const [plan, dispatch] = useReducer(planReducer, loaded.plan)
+  // While set, the stored value is the user's only copy: nothing may overwrite it.
+  const [unreadable, setUnreadable] = useState(loaded.unreadable)
   // Both are view options, never part of the plan — see "What is a Plan" in
   // CLAUDE.md.
   const [scenario, setScenario] = useState<Scenario>('continue')
@@ -39,6 +39,7 @@ export function App() {
   // Autosave the plan only — never the view options above — debounced so
   // rapid edits (e.g. dragging a slider) don't hit localStorage every tick.
   useEffect(() => {
+    if (unreadable !== null) return
     const timeout = setTimeout(() => {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(plan))
@@ -47,7 +48,7 @@ export function App() {
       }
     }, 300)
     return () => clearTimeout(timeout)
-  }, [plan])
+  }, [plan, unreadable])
 
   // The month-by-month projection is the expensive part of a render — dragging
   // a slider dispatches on every tick, and recomputing it synchronously on each
@@ -85,6 +86,10 @@ export function App() {
         <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{de.appTitle}</h1>
         <p className="mt-1 text-sm text-ink-secondary">{de.appSubtitle}</p>
       </header>
+
+      {unreadable !== null ? (
+        <UnreadablePlanNotice raw={unreadable} onDiscard={() => setUnreadable(null)} />
+      ) : null}
 
       <main className="flex flex-col gap-4">
         {/*
