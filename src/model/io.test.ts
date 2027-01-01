@@ -1,7 +1,7 @@
 import { stringify as stringifyYaml } from 'yaml'
 import { describe, expect, it } from 'vitest'
 import { deserialisePlan, serialisePlan } from './io'
-import { defaultPlan } from './defaultPlan'
+import { defaultPlan, newPlan } from './defaultPlan'
 
 describe('serialisePlan / deserialisePlan', () => {
   it('round-trips through YAML', () => {
@@ -55,5 +55,29 @@ describe('serialisePlan / deserialisePlan', () => {
     const result = deserialisePlan(stringifyYaml(legacy))
     expect(result.ok).toBe(true)
     expect(result.ok && result.plan).toEqual(defaultPlan)
+  })
+
+  it('keeps the asOf date through export and import, unchanged on re-export', () => {
+    const plan = { ...defaultPlan, asOf: '2026-03-31' }
+    const text = serialisePlan(plan)
+    const result = deserialisePlan(text)
+    expect(result.ok && result.plan).toEqual(plan)
+    expect(result.ok && serialisePlan(result.plan)).toBe(text)
+  })
+
+  it('leaves asOf unknown for a plan without it', () => {
+    const result = deserialisePlan(serialisePlan(defaultPlan))
+    expect(result.ok && result.plan.asOf).toBeUndefined()
+  })
+
+  it('rejects an asOf that is not a calendar date', () => {
+    const result = deserialisePlan(stringifyYaml({ ...defaultPlan, asOf: '2026-02-30' }))
+    expect(!result.ok && result.issues).toEqual([{ path: 'asOf', code: 'wrong_type' }])
+  })
+
+  it('dates a new plan with the local day', () => {
+    const now = new Date()
+    const [year, month, day] = (newPlan().asOf ?? '').split('-').map(Number)
+    expect([year, month, day]).toEqual([now.getFullYear(), now.getMonth() + 1, now.getDate()])
   })
 })

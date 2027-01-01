@@ -54,3 +54,14 @@ export const defaultPlan: Plan = {
     },
   ],
 }
+
+/** A fresh copy of `defaultPlan`, dated today. */
+export function newPlan(): Plan {
+  const now = new Date()
+  const pad = (part: number) => String(part).padStart(2, '0')
+  return {
+    ...structuredClone(defaultPlan),
+    // Local date parts: `toISOString()` is UTC and gives the wrong day around midnight.
+    asOf: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+  }
+}

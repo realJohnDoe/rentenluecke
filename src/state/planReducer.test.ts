@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { planReducer } from './planReducer'
-import { defaultPlan } from '../model/defaultPlan'
+import { defaultPlan, newPlan } from '../model/defaultPlan'
 import type { Plan } from '../model/types'
 
 const basePlan: Plan = {
@@ -183,7 +183,7 @@ describe('planReducer / replacePlan', () => {
 describe('planReducer / resetPlan', () => {
   it('returns the example plan, whatever was in the old one', () => {
     const next = planReducer(basePlan, { type: 'resetPlan' })
-    expect(next).toEqual(defaultPlan)
+    expect(next).toEqual(newPlan())
   })
 
   it('does not hand out the shared default object itself', () => {
