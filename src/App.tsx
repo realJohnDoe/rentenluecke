@@ -129,6 +129,18 @@ export function App() {
       <footer className="mt-2 flex flex-col gap-3 border-t border-hairline pt-4">
         <PlanIo plan={plan} dispatch={dispatch} />
         <p className="text-xs text-ink-muted">{de.disclaimer}</p>
+        <p className="text-xs text-ink-muted">
+          <a href="https://realjohndoe.github.io/" className="underline-offset-2 hover:underline">
+            {de.homeByline}
+          </a>{' '}
+          ·{' '}
+          <a
+            href="https://github.com/realJohnDoe/rentenluecke"
+            className="underline-offset-2 hover:underline"
+          >
+            {de.sourceCode}
+          </a>
+        </p>
       </footer>
     </div>
   )
