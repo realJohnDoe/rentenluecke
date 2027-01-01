@@ -170,4 +170,6 @@ export const de = {
   reorderEntry: (name: string) => `${name} verschieben`,
 
   disclaimer: 'Modellrechnung ohne Steuern, Kranken- und Pflegeversicherung. Keine Anlageberatung.',
+  homeByline: 'von Johannes Döllinger',
+  sourceCode: 'Quellcode',
 } as const
