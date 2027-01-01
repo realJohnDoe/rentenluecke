@@ -18,10 +18,13 @@ string lives in `src/i18n/de.ts` and is reached as `de.someKey`. Never inline
 German text in a component; add a key instead.
 
 **Money convention.** Every amount a user enters is a *nominal euro amount as of
-today* — the figure on their Renteninformation or Depotauszug. The projection
-grows it with the explicit rates on the entry; the `real` value mode deflates the
-result by `inflationRate`. The single exception is `targetMonthlyIncome`, which is
-always in today's purchasing power. Rates are fractions, not percents: `0.05` is
+the plan's `asOf` date* — the figure on their Renteninformation or Depotauszug.
+`asOf` is set by the user (new plans start with today) and may be absent, meaning
+unknown; never fill it in for a loaded plan. The projection treats it as today
+and grows the amount with the explicit rates on the entry; the `real` value mode
+deflates the result by `inflationRate`. The single exception is
+`targetMonthlyIncome`, which is always in today's purchasing power. Rates are
+fractions, not percents: `0.05` is
 5 % p.a. The UI shows percents and converts on the edge.
 
 **What is a Plan and what is not.** `Plan` in `src/model/types.ts` is exactly what

@@ -7,7 +7,7 @@ import { AssetList } from './components/AssetList'
 import { ViewOptions } from './components/ViewOptions'
 import { GapBar } from './components/GapBar'
 import { PlanIo } from './components/PlanIo'
-import { defaultPlan } from './model/defaultPlan'
+import { newPlan } from './model/defaultPlan'
 import { buildSeries, toChartRows } from './model/chartRows'
 import { project, resolveTimeline } from './model/finance'
 import { parsePlan } from './model/schema'
@@ -17,15 +17,15 @@ import { de } from './i18n/de'
 
 const STORAGE_KEY = 'rentenluecke:plan:v1'
 
-/** A corrupt or outdated stored value is silently ignored in favour of `defaultPlan`. */
+/** A corrupt or outdated stored value is silently ignored in favour of `newPlan()`. */
 function loadStoredPlan(): Plan {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw === null) return defaultPlan
+    if (raw === null) return newPlan()
     const result = parsePlan(JSON.parse(raw))
-    return result.ok ? result.plan : defaultPlan
+    return result.ok ? result.plan : newPlan()
   } catch {
-    return defaultPlan
+    return newPlan()
   }
 }
 

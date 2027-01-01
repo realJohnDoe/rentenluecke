@@ -22,7 +22,7 @@ export function downloadPlan(plan: Plan): void {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/yaml' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = `rentenplan-${new Date().toISOString().slice(0, 10)}.yaml`
+  link.download = 'rentenplan.yaml'
   link.click()
   URL.revokeObjectURL(url)
 }

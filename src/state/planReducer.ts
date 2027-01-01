@@ -1,4 +1,4 @@
-import { defaultPlan } from '../model/defaultPlan'
+import { newPlan } from '../model/defaultPlan'
 import type { Asset, Pension, Plan } from '../model/types'
 
 /** The scalar (non-list) fields of `Plan` — all numbers, so `setField` stays simple. */
@@ -7,6 +7,7 @@ export type ScalarField =
 
 export type PlanAction =
   | { type: 'setField'; field: ScalarField; value: number }
+  | { type: 'setAsOf'; value: string | undefined }
   | { type: 'addPension' }
   | { type: 'updatePension'; id: string; patch: Partial<Omit<Pension, 'id'>> }
   | { type: 'removePension'; id: string }
@@ -72,6 +73,9 @@ export function planReducer(plan: Plan, action: PlanAction): Plan {
     case 'setField':
       return { ...plan, [action.field]: action.value }
 
+    case 'setAsOf':
+      return { ...plan, asOf: action.value }
+
     case 'addPension':
       return { ...plan, pensions: [...plan.pensions, newPension(plan)] }
 
@@ -110,13 +114,6 @@ export function planReducer(plan: Plan, action: PlanAction): Plan {
       return action.plan
 
     case 'resetPlan':
-      // A copy, not the constant itself: every other branch hands back a fresh
-      // object, and sharing `defaultPlan`'s arrays with the live plan would
-      // make any future in-place edit poison the reset target for good.
-      return {
-        ...defaultPlan,
-        pensions: defaultPlan.pensions.map((pension) => ({ ...pension })),
-        assets: defaultPlan.assets.map((asset) => ({ ...asset })),
-      }
+      return newPlan()
   }
 }

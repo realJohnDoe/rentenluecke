@@ -2,17 +2,23 @@
  * The retirement plan. This type — and nothing else — is what gets exported to
  * and imported from JSON/YAML.
  *
- * Money convention: every amount is a *nominal euro amount as of today*, i.e.
+ * Money convention: every amount is a *nominal euro amount as of `asOf`*, i.e.
  * the number printed on your Renteninformation or Depotauszug. The projection
  * grows those amounts with the explicit rates below; the "real" value mode
  * deflates the result by `inflationRate`. The single exception is
- * `targetMonthlyIncome`, which is always expressed in today's purchasing power.
+ * `targetMonthlyIncome`, which is always expressed in today's purchasing power. The projection treats `asOf` as
+ * today; nothing grows old amounts forward.
  *
  * Rates are fractions, not percentages: 0.05 means 5% p.a.
  */
 export type Plan = {
   version: 1
-  /** Age today. Left edge of the timeline. */
+  /**
+   * The day the figures are from, as local `YYYY-MM-DD`, set by the user.
+   * Absent means unknown: never fill it in for a loaded plan.
+   */
+  asOf?: string
+  /** Age on `asOf`. Left edge of the timeline. */
   currentAge: number
   /** Age at which pensions start and assets begin to deplete. */
   retirementAge: number

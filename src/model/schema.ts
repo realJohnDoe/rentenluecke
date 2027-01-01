@@ -51,6 +51,9 @@ const planSchemaV1 = z
     targetMonthlyIncome: z.number().min(0),
     pensions: z.array(pensionSchemaV1),
     assets: z.array(assetSchemaV1),
+    // Last, like where `newPlan` and `setAsOf` add it: parsing reorders keys to
+    // this order, and an unchanged plan should export unchanged.
+    asOf: z.iso.date().optional(),
   })
   .superRefine((plan, ctx) => {
     // Every consumer keys entries by id across pensions and assets together, so
