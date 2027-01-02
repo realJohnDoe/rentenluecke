@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect width="32" height="32" rx="6" fill="#2a78d6"/>
-  <!-- Income steps down at retirement; the amber block is the gap. Even
-       coordinates keep every edge on a whole pixel at 16px. -->
-  <path d="M4 6H16V16H28V26H4Z" fill="#fcfcfb"/>
-  <path d="M18 6H28V14H18Z" fill="#eda100"/>
+  <!-- A euro sign with a piece broken off: the pension gap. -->
+  <path d="M23 8.5A9.5 9.5 0 0 0 7.5 16A9.5 9.5 0 0 0 11 23.4M4 13.5H18M4 18.5H15"
+        fill="none" stroke="#fcfcfb" stroke-width="3.5"/>
+  <path d="M18.5 26.5A9.5 9.5 0 0 0 25 24.5" fill="none" stroke="#eda100" stroke-width="3.5"/>
 </svg>
